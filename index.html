@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập: Kim Loại Nhóm IA</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.8; margin: 20px; max-width: 900px; padding: 20px; background-color: #f9f9f9; }
+        .container { background-color: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { color: #d32f2f; }
+        input[type="text"] {
+            border: none; border-bottom: 2px dashed #000; outline: none; padding: 2px 5px; 
+            font-size: 16px; width: 120px; text-align: center; color: #000; background: transparent;
+        }
+        input.correct { color: green; border-bottom: 2px solid green; font-weight: bold; }
+        input.incorrect { color: red; border-bottom: 2px solid red; font-weight: bold; }
+        
+        /* Cụm nút bấm */
+        .btn-group { margin-top: 20px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; color: white; }
+        .btn-submit { background-color: #007bff; }
+        .btn-submit:hover { background-color: #0056b3; }
+        .btn-reset { background-color: #6c757d; margin-left: 10px; }
+        .btn-reset:hover { background-color: #5a6268; }
+        
+        #result { margin-top: 20px; font-weight: bold; font-size: 18px; color: #d32f2f; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Câu 1: Điền từ hoặc cụm từ vào chỗ trống để hoàn thành các câu sau:</h2>
+    <div id="quiz">
+        <p>- Kim loại nhóm IA chỉ tồn tại trong tự nhiên ở dạng <input type="text" id="q1" data-ans="hợp chất">.</p>
+        
+        <p>- Kim loại nhóm IA <input type="text" id="q2" data-ans="mềm">, khối lượng riêng <input type="text" id="q3" data-ans="nhỏ">, nhiệt độ nóng chảy và nhiệt độ sôi <input type="text" id="q4" data-ans="thấp">.</p>
+        
+        <p>- Kim loại nhóm IA có tính <input type="text" id="q5" data-ans="khử mạnh">. Mức độ phản ứng với nước, chlorine và oxygen <input type="text" id="q6" data-ans="tăng dần"> trong dãy lithium, sodium, potassium.</p>
+        
+        <p>- Các kim loại kiềm thường được bảo quản bằng cách ngâm trong <input type="text" id="q7" data-ans="dầu hoả|dầu hỏa">, trong <input type="text" id="q8" data-ans="chân không"> hoặc trong <input type="text" id="q9" data-ans="khí hiếm">.</p>
+        
+        <p>- Các hợp chất của kim loại kiềm thường <input type="text" id="q10" data-ans="dễ tan"> trong nước và tạo thành dung dịch chất <input type="text" id="q11" data-ans="điện li|điện ly"> mạnh.</p>
+        
+        <p>- Các ion kim loại nhóm IA cho màu ngọn lửa đặc trưng: ion Li⁺ màu <input type="text" id="q12" data-ans="đỏ tía">, ion Na⁺ màu <input type="text" id="q13" data-ans="vàng">, ion K⁺ màu <input type="text" id="q14" data-ans="tím nhạt">.</p>
+        
+        <p>- Sodium chloride là nguyên liệu sản xuất <input type="text" id="q15" data-ans="chlorine">, <input type="text" id="q16" data-ans="kiềm"> bằng phương pháp điện phân <input type="text" id="q17" data-ans="dung dịch">.</p>
+        
+        <p>- Sodium hydrogencarbonate và sodium carbonate được sản xuất bằng phương pháp <input type="text" id="q18" data-ans="solvay">. Chúng được sử dụng trong <input type="text" id="q19" data-ans="công nghệ"> thực phẩm, dược phẩm, hoá chất, xử lí nước,...</p>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn btn-submit" onclick="checkAnswers()">Nộp bài / Chấm điểm</button>
+        <button class="btn btn-reset" onclick="resetQuiz()">Làm lại bài</button>
+    </div>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    const total = 19;
+
+    function checkAnswers() {
+        let score = 0;
+        
+        for (let i = 1; i <= total; i++) {
+            let inputField = document.getElementById('q' + i);
+            let userAnswer = inputField.value.trim().toLowerCase();
+            let correctAnswers = inputField.getAttribute('data-ans').toLowerCase().split('|');
+            
+            inputField.classList.remove('correct', 'incorrect');
+            
+            if (correctAnswers.includes(userAnswer) && userAnswer !== "") {
+                inputField.classList.add('correct');
+                score++;
+            } else {
+                inputField.classList.add('incorrect');
+            }
+        }
+        
+        let resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = `Bạn đã làm đúng ${score}/${total} câu.`;
+    }
+
+    function resetQuiz() {
+        // Lặp qua tất cả các ô nhập liệu để xóa giá trị và màu sắc
+        for (let i = 1; i <= total; i++) {
+            let inputField = document.getElementById('q' + i);
+            inputField.value = ""; 
+            inputField.classList.remove('correct', 'incorrect');
+        }
+        // Xóa dòng thông báo điểm
+        document.getElementById('result').innerHTML = "";
+    }
+</script>
+
+</body>
+</html>
